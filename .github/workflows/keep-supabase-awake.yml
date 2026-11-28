@@ -12,8 +12,8 @@ jobs:
     steps:
       - name: Ping Supabase
         run: |
-          code=$(curl -s -o /dev/null -w "%{http_code}" \
-            -H "apikey: sb_publishable_wtVA9V1T5LGIof88ueu7Pg_VkSbf1KM" \
-            "https://quxwqixsjorjcbmmtill.supabase.co/rest/v1/supernotes_members?select=email&limit=1")
+          code=$(curl -s -o /dev/null -w "%{http_code}" -X POST \
+            -H "apikey: sb_publishable_wtVA9V1T5LGIof88ueu7Pg_VkSbf1KM" -H "Content-Type: application/json" -d '{}' \
+            "https://quxwqixsjorjcbmmtill.supabase.co/rest/v1/rpc/supernotes_ping")
           echo "Supabase trả về HTTP $code"
           test "$code" = "200"

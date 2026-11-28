@@ -83,6 +83,63 @@ svg{flex:none}
 .modal input[type=email],.modal input[type=password]{width:100%;border:1px solid var(--side-border);background:var(--surface-2);color:var(--text);border-radius:12px;height:42px;padding:0 12px;font-size:16px;outline:0}
 .modal input[type=email]:focus,.modal input[type=password]:focus{border-color:var(--accent)}
 .cloud-err{color:var(--danger)!important;min-height:1em}
+/* ---------- Kanban ---------- */
+.kanban-col{display:none;flex-direction:column;overflow:hidden}
+body.kanban-mode .app{grid-template-columns:auto 1fr}
+body.kanban-mode .list-col,body.kanban-mode .editor-col,body.kanban-mode #catSection{display:none!important}
+body.kanban-mode .kanban-col{display:flex}
+.kb-toolbar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--side-border);flex-wrap:wrap}
+.kb-toolbar select{height:36px;border:1px solid var(--side-border);background:var(--surface-2);color:var(--text);border-radius:10px;padding:0 10px;font-weight:700;font-size:14px;max-width:260px}
+.kb-toolbar .spacer,.modal-actions .spacer{flex:1}
+.kb-vis{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);font-weight:600}
+.kb-owner{font-size:12.5px;color:var(--muted);font-weight:600}
+.kb-board{flex:1;min-height:0;display:flex;gap:12px;padding:14px;overflow-x:auto;overflow-y:hidden;align-items:flex-start;scroll-snap-type:x proximity}
+.kb-col{flex:0 0 280px;max-height:100%;display:flex;flex-direction:column;background:var(--surface-2);border:1px solid var(--side-border);border-radius:16px;border-top:4px solid var(--cc);scroll-snap-align:start}
+.kb-col-head{display:flex;align-items:center;gap:8px;padding:10px 12px 6px;font-weight:800;font-size:13.5px}
+.kb-col-dot{width:10px;height:10px;border-radius:50%;background:var(--cc);flex:none}
+.kb-col-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kb-col-head .badge{position:static}
+.kb-icon{border:0;background:transparent;color:var(--muted);width:26px;height:26px;border-radius:8px;display:grid;place-items:center}
+.kb-icon:hover{background:var(--surface)}
+.kb-cards{flex:1;min-height:12px;overflow-y:auto;padding:4px 8px 6px;display:flex;flex-direction:column;gap:8px}
+.kb-card{background:var(--surface);border:1px solid var(--side-border);border-left:4px solid var(--kc);border-radius:12px;padding:9px 10px;cursor:grab;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:box-shadow .15s}
+.kb-card:hover{box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.kb-card:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.kb-card-title{font-weight:700;font-size:13.5px;line-height:1.35;word-break:break-word}
+.kb-card-desc{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4;word-break:break-word}
+.kb-card-meta{display:flex;align-items:center;gap:6px;margin-top:7px}
+.kb-due{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--muted);background:var(--surface-2);border-radius:6px;padding:2px 6px}
+.kb-due.today{color:#fff;background:var(--warn)}.kb-due.over{color:#fff;background:var(--danger)}
+.kb-who{margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on);font-size:11px;font-weight:800;display:grid;place-items:center}
+.kb-add{margin:2px 8px 8px;border:1px dashed var(--side-border);background:transparent;color:var(--muted);border-radius:10px;height:34px;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;gap:5px}
+.kb-add:hover{background:var(--surface);color:var(--text)}
+.kb-quick{margin:2px 8px 8px}
+.kb-quick textarea,.kb-textarea{width:100%;border:1px solid var(--side-border);background:var(--surface);color:var(--text);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;resize:vertical;outline:0}
+.kb-quick textarea:focus,.kb-textarea:focus{border-color:var(--accent)}
+.kb-quick-row{display:flex;gap:6px;margin-top:6px}.kb-quick-row button{height:32px;font-size:13px}
+.kb-placeholder{opacity:.35;border-style:dashed}
+.kb-ghost{position:fixed;left:0;top:0;z-index:200;pointer-events:none;box-shadow:0 14px 30px rgba(0,0,0,.25);opacity:.95}
+body.kb-dragging,body.kb-dragging *{cursor:grabbing!important}
+.kb-empty{margin:auto;text-align:center;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 20px;font-size:13.5px;max-width:360px}
+.kb-empty b{color:var(--text);font-size:16px}.kb-empty .big{opacity:.6}.kb-empty.small{margin:0;padding:20px}
+.kb-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal select,.modal input[type=date]{width:100%;border:1px solid var(--side-border);background:var(--surface-2);color:var(--text);border-radius:12px;height:42px;padding:0 10px;font-size:15px;outline:0}
+.swatch.none{background:repeating-linear-gradient(45deg,var(--surface-2) 0 5px,var(--side-border) 5px 10px)}
+.kb-radio{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:14px}
+.kb-picklist{margin:0 0 4px 26px;display:flex;flex-direction:column;gap:6px;max-height:180px;overflow-y:auto}
+.kb-picklist.off{opacity:.4;pointer-events:none}
+.kb-pick{display:flex;align-items:center;gap:8px;font-size:13.5px}.kb-pick small{color:var(--muted)}
+.kb-hint{font-size:12px!important;margin-top:4px!important}
+@media (max-width:760px){
+  .brand{min-width:0;flex:1 1 auto}.brand>div:last-child{min-width:0}
+  .htitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body.kanban-mode .app{grid-template-columns:1fr}
+  .kb-col{flex-basis:84vw}
+  .kb-toolbar .t{display:none}
+  .kb-toolbar select{max-width:52vw}
+}
+
 .ver-item{border:1px solid var(--side-border);border-radius:14px;padding:10px 12px;margin:8px 0}
 .ver-head{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}.ver-head .small-btn{margin-left:auto}
 .ver-title{font-weight:700;margin:6px 0 2px}.ver-body{font-size:13px;color:var(--muted);white-space:pre-wrap;max-height:90px;overflow:hidden}
@@ -444,6 +501,7 @@ svg{flex:none}
   </section>
 
   <section class="panel editor-col" id="editorCol"></section>
+  <section class="panel kanban-col" id="kanbanCol"></section>
 </div>
 
 <footer class="app-footer">Powered by<b>Hải Đăng</b></footer>
@@ -484,7 +542,9 @@ var ICONS = {
   restore:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
   back:'<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
   check:'<path d="m5 12 5 5L20 7"/>',
-  note:'<path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6"/><path d="M9 13h7M9 17h5"/>'
+  note:'<path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6"/><path d="M9 13h7M9 17h5"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  kanban:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/>'
 };
 function ic(name, size){
   size = size || 18;
@@ -683,11 +743,12 @@ function buildPayload(onlyShared){
     profile:{name:d.profile.name},
     categories:d.categories,
     notes: onlyShared ? d.notes.filter(function(n){ return n.shared; }) : d.notes,
-    trash: onlyShared ? [] : d.trash
+    trash: onlyShared ? [] : d.trash,
+    kanban: onlyShared ? undefined : {boards:kb.boards, cards:kb.cards}
   };
 }
 function dataJson(){ // nội dung để so sánh thay đổi (không gồm thời điểm xuất)
-  var d=state.data; return JSON.stringify({profile:d.profile,categories:d.categories,notes:d.notes,trash:d.trash});
+  var d=state.data; return JSON.stringify({profile:d.profile,categories:d.categories,notes:d.notes,trash:d.trash,kb:[kb.boards,kb.cards]});
 }
 var backupBusy=false;
 function backupTick(opts){
@@ -863,8 +924,9 @@ function handleImportFile(file){
   file.text().then(function(text){
     var data = JSON.parse(text);
     return backupTick({force:true, label:'Trước khi nhập'}).then(function(){
-      var r = importPayload(data);
+      var r = importPayload(data), nk = kbImport(data);
       markChanged(); render(); refreshBackupModal();
+      if(nk) toast('Đã nhập thêm '+nk+' bảng/thẻ công việc.');
       toast('Đã nhập '+r.added+' ghi chú'+(r.skipped?' (bỏ qua '+r.skipped+' ghi chú trùng)':'')+'.');
     });
   }).catch(function(e){
@@ -877,7 +939,7 @@ function restoreSnapshot(id){
     if(!json){ toast('Không tìm thấy bản chụp này.'); return; }
     var payload = typeof json==='string' ? JSON.parse(json) : json;
     return backupTick({force:true, label:'Trước khi khôi phục'}).then(function(){
-      state.data = normalize(payload);
+      state.data = normalize(payload); kbImport(payload);
       state.selectedId=null; state.activeCategory=null;
       markChanged(); render(); refreshBackupModal();
       toast('Đã khôi phục. Trạng thái trước đó được lưu thành bản chụp “Trước khi khôi phục”.');
@@ -1017,6 +1079,7 @@ function renderPalettePop(){
    Giao diện: sidebar
    ====================================================================== */
 var TILES = {
+  kanban:['#FFA07A','#E8590C'],
   all:['#FFB547','#F2711C'], mine:['#5AA9FF','#2F6BFF'], shared:['#4CD97B','#1FAA59'], trash:['#B0B7C3','#6B7280'],
   backup:['#B79CFF','#7C3AED'], export:['#3FE0C8','#0E9488'], import:['#F78FC6','#DB2777'], rename:['#9CA3AF','#4B5563']
 };
@@ -1047,6 +1110,7 @@ function renderSidebar(){
   v+=navItem('viewAll','all','all','Tất cả ghi chú',d.notes.length+cloud.remote.length,state.view==='all'?'active':'');
   v+=navItem('viewMine','mine','lock','Ghi chú riêng',nMine,state.view==='mine'?'active':'');
   v+=navItem('viewShared','shared','share','Ghi chú chia sẻ',nShared,state.view==='shared'?'active':'');
+  v+=navItem('viewKanban','kanban','kanban','Bảng công việc',kbOpenCount(),state.view==='kanban'?'active':'','Bảng công việc (Kanban)');
   v+=navItem('viewTrash','trash','trash','Thùng rác',d.trash.length,state.view==='trash'?'active':'','Thùng rác (giữ 30 ngày)');
   $('#navViews').innerHTML=v;
 
@@ -1113,8 +1177,10 @@ function render(){
   $('#listTitle').textContent = cat && state.view!=='trash' ? cat.name : t;
   $('#listExtra').innerHTML = state.view==='trash' && state.data.trash.length ? '<button class="small-btn" id="emptyTrashBtn">Dọn sạch</button>' : '';
   $('#newNoteBtn').style.display = state.view==='trash' ? 'none' : '';
+  document.body.classList.toggle('kanban-mode', state.view==='kanban');
   renderNotesList();
   renderEditor();
+  renderKanban();
   renderStatus();
   renderBanners();
 }
@@ -1490,8 +1556,8 @@ function bindEvents(){
     var item=e.target.closest('.nav-item'); if(!item) return;
     var id=item.id, close=true;
     if(item.dataset.cat){ state.activeCategory = state.activeCategory===item.dataset.cat ? null : item.dataset.cat; if(state.view==='trash') state.view='all'; state.selectedId=null; document.body.classList.remove('editing'); render(); }
-    else if(id==='viewAll'||id==='viewMine'||id==='viewShared'||id==='viewTrash'){
-      state.view={viewAll:'all',viewMine:'mine',viewShared:'shared',viewTrash:'trash'}[id];
+    else if(id==='viewAll'||id==='viewMine'||id==='viewShared'||id==='viewTrash'||id==='viewKanban'){
+      state.view={viewAll:'all',viewMine:'mine',viewShared:'shared',viewTrash:'trash',viewKanban:'kanban'}[id];
       state.activeCategory=null; state.selectedId=null; document.body.classList.remove('editing'); render();
     }
     else if(id==='addCatBtn') openCategoryModal();
@@ -1663,7 +1729,7 @@ function pendingCount(){
   d.notes.concat(d.trash).forEach(function(n){ seen[n.id]=1; if(s[n.id]!==noteHash(n)) c++; });
   for(var id in s) if(!seen[id]) c++;
   if(profileHashNow()!==cloud.meta.profileHash) c++;
-  return c;
+  return c+kbPending();
 }
 function addVersion(noteId, n, reason){
   return sbFetch('/rest/v1/supernotes_versions',{method:'POST',headers:{Prefer:'return=minimal'},
@@ -1774,7 +1840,7 @@ function cloudSync(force){
     // 4) ghi chú người khác chia sẻ (chỉ xem)
     return sbFetch('/rest/v1/supernotes_notes?shared=eq.true&purged=eq.false&deleted_at=is.null&owner=neq.'+uidMe+'&order=updated_at.desc&limit=1000')
       .then(function(r){ cloud.remote=(r||[]).map(function(x){ var n=fromRow(x); n.id='remote:'+x.owner+':'+x.id; n._remote=true; return n; }); kvSet('cloudShared',cloud.remote).catch(function(){}); });
-  }).then(function(){
+  }).then(kbSync).then(function(){
     cloud.status='ok'; cloud.error=null; cloud.lastSyncAt=nowIso();
     return cloudSaveMeta();
   }).catch(function(e){
@@ -1904,6 +1970,427 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 }
 
 /* ======================================================================
+   Bảng Kanban công việc: cột, thẻ, màu, kéo thả, đồng bộ Online
+   ====================================================================== */
+var KB_COLORS = ['#64748B','#2C6FA6','#0F969C','#3C6E52','#E3A548','#C4573B','#D6336C','#8A5DAB'];
+var kb = { boards:[], cards:[], members:[], activeBoardId:null, dragging:false, saveTimer:null };
+function kbMe(){ return cloud.meta && cloud.meta.userId; }
+function kbMyEmail(){ return cloud.meta && cloud.meta.session ? (cloud.meta.session.email||'').toLowerCase() : ''; }
+function kbIsMine(b){ return !b.owner || b.owner===kbMe(); }
+function kbBoards(){ return kb.boards.filter(function(b){ return !b.deleted; }); }
+function kbBoard(){ var bs=kbBoards(); for(var i=0;i<bs.length;i++) if(bs[i].id===kb.activeBoardId) return bs[i]; return bs[0]||null; }
+function kbCardsOf(boardId, colId){
+  return kb.cards.filter(function(c){ return !c.deleted && c.boardId===boardId && (colId===undefined || c.columnId===colId); })
+    .sort(function(a,b){ return a.position-b.position; });
+}
+function kbCard(id){ for(var i=0;i<kb.cards.length;i++) if(kb.cards[i].id===id) return kb.cards[i]; return null; }
+function kbMemberName(email){
+  if(!email) return '';
+  for(var i=0;i<kb.members.length;i++) if(kb.members[i].email===email) return kb.members[i].display_name||email;
+  return email;
+}
+function kbSave(){
+  clearTimeout(kb.saveTimer);
+  kb.saveTimer=setTimeout(function(){
+    kvSet('kanban',{boards:kb.boards, cards:kb.cards, activeBoardId:kb.activeBoardId}).catch(function(e){
+      console.error('Không lưu được Kanban', e); flags.saveError=(e&&(e.name||e.message))||'Lỗi lưu Kanban'; renderBanners(); renderStatus();
+    });
+  },150);
+}
+function kbChanged(){ kbSave(); cloudSchedule(); }
+function kbNewBoard(title){
+  var b={id:uid(), owner:kbMe()||null, ownerName:state.data.profile.name||'', title:title, visibility:'private', sharedWith:[],
+    columns:[{id:'col-'+uid(),name:'Cần làm',color:'#64748B'},{id:'col-'+uid(),name:'Đang làm',color:'#2C6FA6'},{id:'col-'+uid(),name:'Hoàn thành',color:'#3C6E52'}],
+    createdAt:nowIso(), updatedAt:nowIso()};
+  kb.boards.push(b); kb.activeBoardId=b.id; kbChanged(); return b;
+}
+function kbTouchBoard(b){ b.updatedAt=nowIso(); kbChanged(); }
+function kbTouchCard(c){ c.updatedAt=nowIso(); kbChanged(); }
+function kbDue(c){
+  if(!c.due) return '';
+  var today=localDay(Date.now()), cls = c.due<today ? 'over' : c.due===today ? 'today' : '';
+  var p=c.due.split('-');
+  return '<span class="kb-due '+cls+'">'+ic('calendar',11)+' '+p[2]+'/'+p[1]+'</span>';
+}
+function kbVisLabel(b){
+  if(b.visibility==='all') return ic('share',12)+' Tất cả thành viên';
+  if(b.visibility==='members') return ic('share',12)+' '+(b.sharedWith||[]).length+' người';
+  return ic('lock',12)+' Riêng tư';
+}
+
+/* --- vẽ bảng --- */
+function renderKanban(){
+  var col=$('#kanbanCol'); if(!col || state.view!=='kanban' || kb.dragging) return;
+  var b=kbBoard();
+  if(!b){
+    col.innerHTML='<div class="kb-empty"><div class="big">'+ic('kanban',34)+'</div><b>Chưa có bảng công việc</b><div>Tạo bảng để theo dõi việc theo cột: Cần làm, Đang làm, Hoàn thành.</div>'+
+      '<button class="primary-btn" data-kb="newBoard">'+ic('plus',16)+' Tạo bảng đầu tiên</button></div>';
+    return;
+  }
+  kb.activeBoardId=b.id;
+  var mine=kbIsMine(b), opts='';
+  kbBoards().forEach(function(x){ opts+='<option value="'+escapeHtml(x.id)+'"'+(x.id===b.id?' selected':'')+'>'+escapeHtml(x.title||'Bảng không tên')+(kbIsMine(x)?'':' · của '+escapeHtml(x.ownerName||'thành viên'))+'</option>'; });
+  var h='<div class="kb-toolbar"><select id="kbBoardSel" aria-label="Chọn bảng">'+opts+'</select>'+
+    '<button class="tool-btn" data-kb="newBoard" title="Tạo bảng mới">'+ic('plus',15)+'<span class="t">Bảng mới</span></button>'+
+    '<span class="kb-vis">'+kbVisLabel(b)+'</span><div class="spacer"></div>';
+  if(mine){
+    h+='<button class="tool-btn" data-kb="share">'+ic('share',15)+'<span class="t">Chia sẻ</span></button>'+
+       '<button class="tool-btn" data-kb="addCol">'+ic('plus',15)+'<span class="t">Cột mới</span></button>'+
+       '<button class="tool-btn" data-kb="editBoard" title="Đổi tên hoặc xoá bảng">'+ic('pencil',15)+'</button>';
+  } else h+='<span class="kb-owner">Bảng của '+escapeHtml(b.ownerName||'thành viên khác')+'</span>';
+  h+='</div><div class="kb-board" id="kbBoard">';
+  b.columns.forEach(function(c){
+    var cards=kbCardsOf(b.id,c.id);
+    h+='<div class="kb-col" data-col="'+escapeHtml(c.id)+'" style="--cc:'+c.color+'"><div class="kb-col-head"><span class="kb-col-dot"></span><span class="kb-col-name">'+escapeHtml(c.name)+'</span><span class="badge">'+cards.length+'</span>'+
+      (mine?'<button class="kb-icon" data-kbcol="'+escapeHtml(c.id)+'" title="Sửa cột">'+ic('pencil',13)+'</button>':'')+'</div><div class="kb-cards" data-col="'+escapeHtml(c.id)+'">';
+    cards.forEach(function(k){
+      var who=k.assignee?kbMemberName(k.assignee):'';
+      h+='<div class="kb-card" data-card="'+escapeHtml(k.id)+'" tabindex="0" style="--kc:'+(k.color||c.color)+'"><div class="kb-card-title">'+escapeHtml(k.title||'Không có tiêu đề')+'</div>'+
+        (k.description?'<div class="kb-card-desc">'+escapeHtml(k.description.slice(0,120))+'</div>':'')+
+        ((k.due||who)?'<div class="kb-card-meta">'+kbDue(k)+(who?'<span class="kb-who" title="'+escapeHtml(who)+'">'+escapeHtml(who.trim().charAt(0).toUpperCase())+'</span>':'')+'</div>':'')+'</div>';
+    });
+    h+='</div><button class="kb-add" data-kbadd="'+escapeHtml(c.id)+'">'+ic('plus',14)+' Thêm thẻ</button></div>';
+  });
+  if(!b.columns.length) h+='<div class="kb-empty small">Bảng chưa có cột.'+(mine?' Bấm “Cột mới”.':'')+'</div>';
+  h+='</div>';
+  var sc=$('#kbBoard'), sx=sc?sc.scrollLeft:0;
+  col.innerHTML=h;
+  $('#kbBoard').scrollLeft=sx;
+}
+
+/* --- hộp thoại --- */
+function kbSwatches(cur, allowNone){
+  var s='<div class="swatches" id="kbSw">'+(allowNone?'<div class="swatch none'+(!cur?' selected':'')+'" data-color="" title="Theo màu cột"></div>':'');
+  KB_COLORS.forEach(function(c){ s+='<div class="swatch'+(c===cur?' selected':'')+'" data-color="'+c+'" style="background:'+c+'"></div>'; });
+  return s+'</div>';
+}
+function kbBindSwatches(cb){
+  $('#kbSw').onclick=function(e){ var s=e.target.closest('.swatch'); if(!s) return; cb(s.dataset.color);
+    Array.prototype.forEach.call(this.children,function(x){ x.classList.toggle('selected',x===s); }); };
+}
+function kbPrompt(title, label, value, okLabel, extraHtml){
+  return new Promise(function(resolve){
+    openModal('<h2>'+escapeHtml(title)+'</h2><label class="f">'+escapeHtml(label)+'</label><input type="text" id="kbIn" maxlength="80" value="'+escapeHtml(value||'')+'">'+(extraHtml||'')+
+      '<div class="modal-actions"><button class="ghost-btn" id="kbNo">Huỷ</button><button class="primary-btn" id="kbOk">'+escapeHtml(okLabel||'Lưu')+'</button></div>');
+    var ok=function(){ var v=$('#kbIn').value.trim(); if(!v){ $('#kbIn').focus(); return; } closeModal(); resolve(v); };
+    $('#kbOk').onclick=ok; $('#kbIn').onkeydown=function(e){ if(e.key==='Enter') ok(); };
+    $('#kbNo').onclick=function(){ closeModal(); resolve(null); };
+    $('#kbIn').focus(); $('#kbIn').select();
+  });
+}
+function kbEditBoard(){
+  var b=kbBoard(); if(!b) return;
+  openModal('<h2>Sửa bảng</h2><label class="f">Tên bảng</label><input type="text" id="kbIn" maxlength="80" value="'+escapeHtml(b.title)+'">'+
+    '<div class="modal-actions"><button class="danger-btn" id="kbDel">Xoá bảng</button><div class="spacer"></div><button class="ghost-btn" id="kbNo">Huỷ</button><button class="primary-btn" id="kbOk">Lưu</button></div>');
+  var ok=function(){ var v=$('#kbIn').value.trim(); if(!v) return; b.title=v; kbTouchBoard(b); closeModal(); renderKanban(); };
+  $('#kbOk').onclick=ok; $('#kbIn').onkeydown=function(e){ if(e.key==='Enter') ok(); };
+  $('#kbNo').onclick=closeModal;
+  $('#kbDel').onclick=function(){
+    var n=kbCardsOf(b.id).length;
+    confirmDialog('Xoá bảng “'+b.title+'”?', 'Bảng và '+n+' thẻ trong bảng sẽ bị xoá'+(b.visibility!=='private'?', kể cả với người được chia sẻ':'')+'. Bản sao lưu cũ vẫn còn dữ liệu này.', 'Xoá bảng').then(function(y){
+      if(!y) return;
+      b.deleted=true; kbCardsOf(b.id).forEach(function(c){ c.deleted=true; c.updatedAt=nowIso(); });
+      kb.activeBoardId=null; kbTouchBoard(b); render(); toast('Đã xoá bảng.');
+    });
+  };
+  $('#kbIn').focus();
+}
+function kbEditColumn(colId){
+  var b=kbBoard(), c=null; if(!b) return;
+  b.columns.forEach(function(x){ if(x.id===colId) c=x; }); var isNew=!c;
+  if(isNew) c={id:'col-'+uid(), name:'', color:KB_COLORS[b.columns.length%KB_COLORS.length]};
+  var color=c.color;
+  openModal('<h2>'+(isNew?'Cột mới':'Sửa cột')+'</h2><label class="f">Tên cột</label><input type="text" id="kbIn" maxlength="40" placeholder="Ví dụ: Chờ duyệt" value="'+escapeHtml(c.name)+'">'+
+    '<label class="f">Màu</label>'+kbSwatches(color,false)+
+    '<div class="modal-actions">'+(isNew?'':'<button class="danger-btn" id="kbDel">Xoá cột</button>')+'<div class="spacer"></div><button class="ghost-btn" id="kbNo">Huỷ</button><button class="primary-btn" id="kbOk">'+(isNew?'Thêm cột':'Lưu')+'</button></div>');
+  kbBindSwatches(function(v){ color=v; });
+  var ok=function(){ var v=$('#kbIn').value.trim(); if(!v){ $('#kbIn').focus(); return; }
+    c.name=v; c.color=color; if(isNew) b.columns.push(c); kbTouchBoard(b); closeModal(); renderKanban(); };
+  $('#kbOk').onclick=ok; $('#kbIn').onkeydown=function(e){ if(e.key==='Enter') ok(); };
+  $('#kbNo').onclick=closeModal;
+  if(!isNew) $('#kbDel').onclick=function(){
+    var cards=kbCardsOf(b.id,c.id);
+    var go=function(){ b.columns=b.columns.filter(function(x){ return x.id!==c.id; });
+      cards.forEach(function(k){ k.deleted=true; k.updatedAt=nowIso(); }); kbTouchBoard(b); closeModal(); renderKanban(); };
+    if(!cards.length) return go();
+    confirmDialog('Xoá cột “'+c.name+'”?', 'Cột này đang có '+cards.length+' thẻ. Các thẻ sẽ bị xoá theo.', 'Xoá cột').then(function(y){ if(y) go(); });
+  };
+  $('#kbIn').focus();
+}
+function kbShare(){
+  var b=kbBoard(); if(!b) return;
+  if(!(cloud.meta && cloud.meta.session)){ toast('Đăng nhập Online để chia sẻ bảng với thành viên khác.'); openCloudModal(); return; }
+  var vis=b.visibility, picked={}; (b.sharedWith||[]).forEach(function(e){ picked[e]=1; });
+  var others=kb.members.filter(function(m){ return m.email!==kbMyEmail(); });
+  var list = others.length ? others.map(function(m){ return '<label class="kb-pick"><input type="checkbox" value="'+escapeHtml(m.email)+'"'+(picked[m.email]?' checked':'')+'> '+escapeHtml(m.display_name||m.email)+' <small>'+escapeHtml(m.email)+'</small></label>'; }).join('')
+    : '<p>Chưa có thành viên nào khác trong danh sách.</p>';
+  openModal('<h2>Chia sẻ bảng</h2><p>Người được chia sẻ có thể thêm, sửa và kéo thả thẻ. Chỉ bạn đổi được tên bảng, cột và quyền chia sẻ.</p>'+
+    '<label class="kb-radio"><input type="radio" name="kbVis" value="private"'+(vis==='private'?' checked':'')+'> <b>Riêng tư</b>: chỉ mình bạn</label>'+
+    '<label class="kb-radio"><input type="radio" name="kbVis" value="members"'+(vis==='members'?' checked':'')+'> <b>Người được chọn</b></label>'+
+    '<div class="kb-picklist" id="kbPick">'+list+'</div>'+
+    '<label class="kb-radio"><input type="radio" name="kbVis" value="all"'+(vis==='all'?' checked':'')+'> <b>Tất cả thành viên</b></label>'+
+    '<div class="modal-actions"><button class="ghost-btn" id="kbNo">Huỷ</button><button class="primary-btn" id="kbOk">Lưu</button></div>', true);
+  var sync=function(){ var v=document.querySelector('input[name=kbVis]:checked').value; $('#kbPick').classList.toggle('off', v!=='members'); };
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=kbVis]'),function(r){ r.onchange=sync; }); sync();
+  $('#kbNo').onclick=closeModal;
+  $('#kbOk').onclick=function(){
+    b.visibility=document.querySelector('input[name=kbVis]:checked').value;
+    b.sharedWith=Array.prototype.map.call(document.querySelectorAll('#kbPick input:checked'),function(i){ return i.value; });
+    if(b.visibility==='members' && !b.sharedWith.length) b.visibility='private';
+    kbTouchBoard(b); closeModal(); renderKanban(); toast('Đã lưu quyền chia sẻ bảng.');
+  };
+}
+function kbOpenCard(id){
+  var k=kbCard(id), b=kbBoard(); if(!k || !b) return;
+  var color=k.color||'', colOpts='', memOpts='<option value="">Chưa giao</option>';
+  b.columns.forEach(function(c){ colOpts+='<option value="'+escapeHtml(c.id)+'"'+(c.id===k.columnId?' selected':'')+'>'+escapeHtml(c.name)+'</option>'; });
+  var ms=kb.members.slice(); if(k.assignee && !ms.some(function(m){ return m.email===k.assignee; })) ms.push({email:k.assignee});
+  ms.forEach(function(m){ memOpts+='<option value="'+escapeHtml(m.email)+'"'+(m.email===k.assignee?' selected':'')+'>'+escapeHtml(m.display_name||m.email)+'</option>'; });
+  openModal('<h2>Thẻ công việc</h2><label class="f">Tiêu đề</label><input type="text" id="kcTitle" maxlength="200" value="'+escapeHtml(k.title)+'">'+
+    '<label class="f">Mô tả</label><textarea id="kcDesc" class="kb-textarea" rows="4" placeholder="Chi tiết công việc…">'+escapeHtml(k.description||'')+'</textarea>'+
+    '<div class="kb-grid"><div><label class="f">Cột</label><select id="kcCol">'+colOpts+'</select></div>'+
+    '<div><label class="f">Hạn chót</label><input type="date" id="kcDue" value="'+escapeHtml(k.due||'')+'"></div></div>'+
+    '<label class="f">Người phụ trách</label><select id="kcWho"'+(kb.members.length?'':' disabled')+'>'+memOpts+'</select>'+
+    (kb.members.length?'':'<p class="kb-hint">Đăng nhập Online để giao việc cho thành viên.</p>')+
+    '<label class="f">Màu thẻ</label>'+kbSwatches(color,true)+
+    '<div class="modal-actions"><button class="danger-btn" id="kcDel">Xoá thẻ</button><div class="spacer"></div><button class="ghost-btn" id="kcNo">Huỷ</button><button class="primary-btn" id="kcOk">Lưu</button></div>', true);
+  kbBindSwatches(function(v){ color=v; });
+  $('#kcNo').onclick=closeModal;
+  $('#kcOk').onclick=function(){
+    var newCol=$('#kcCol').value;
+    if(newCol!==k.columnId){ var last=kbCardsOf(b.id,newCol).pop(); k.position=last?last.position+1:1; k.columnId=newCol; }
+    k.title=$('#kcTitle').value.trim(); k.description=$('#kcDesc').value; k.due=$('#kcDue').value||null;
+    k.assignee=$('#kcWho').value||null; k.color=color||null;
+    kbTouchCard(k); closeModal(); renderKanban(); renderSidebar();
+  };
+  $('#kcDel').onclick=function(){ k.deleted=true; kbTouchCard(k); closeModal(); renderKanban(); renderSidebar();
+    toast('Đã xoá thẻ.', 'Hoàn tác', function(){ k.deleted=false; kbTouchCard(k); renderKanban(); renderSidebar(); }); };
+}
+function kbQuickAdd(colId){
+  var colEl=document.querySelector('.kb-col[data-col="'+colId+'"]'); if(!colEl) return;
+  var btn=colEl.querySelector('.kb-add');
+  var box=document.createElement('div'); box.className='kb-quick';
+  box.innerHTML='<textarea rows="2" placeholder="Tên công việc… (Enter để thêm)"></textarea><div class="kb-quick-row"><button class="primary-btn">Thêm</button><button class="ghost-btn">Xong</button></div>';
+  btn.replaceWith(box);
+  var ta=box.querySelector('textarea');
+  var add=function(){
+    var t=ta.value.trim(); if(!t) return;
+    var b=kbBoard(), last=kbCardsOf(b.id,colId).pop();
+    var k={id:uid(), boardId:b.id, columnId:colId, position:last?last.position+1:1, title:t, description:'', color:null, assignee:null, due:null, createdAt:nowIso(), updatedAt:nowIso()};
+    kb.cards.push(k); kbChanged();
+    var holder=colEl.querySelector('.kb-cards'), tmp=document.createElement('div');
+    tmp.innerHTML='<div class="kb-card" data-card="'+escapeHtml(k.id)+'" tabindex="0" style="--kc:'+colEl.style.getPropertyValue('--cc')+'"><div class="kb-card-title">'+escapeHtml(t)+'</div></div>';
+    holder.appendChild(tmp.firstChild); holder.scrollTop=holder.scrollHeight;
+    colEl.querySelector('.badge').textContent=kbCardsOf(b.id,colId).length;
+    ta.value=''; ta.focus(); renderSidebar();
+  };
+  ta.onkeydown=function(e){ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); add(); } else if(e.key==='Escape') renderKanban(); };
+  box.querySelector('.primary-btn').onclick=add;
+  box.querySelector('.ghost-btn').onclick=function(){ renderKanban(); };
+  ta.focus();
+}
+
+/* --- kéo thả (chuột: kéo ngay; cảm ứng: giữ 0,25 giây rồi kéo) --- */
+var kbDrag=null;
+function kbSetupDrag(){
+  var root=$('#kanbanCol');
+  root.addEventListener('pointerdown',function(e){
+    var card=e.target.closest('.kb-card'); if(!card || e.button>0 || card.closest('.kb-quick')) return;
+    kbDrag={card:card, id:card.dataset.card, x0:e.clientX, y0:e.clientY, x:e.clientX, y:e.clientY, touch:e.pointerType!=='mouse', on:false, pid:e.pointerId};
+    if(kbDrag.touch) kbDrag.timer=setTimeout(function(){ if(kbDrag && !kbDrag.on) kbStart(); }, 250);
+  });
+  window.addEventListener('pointermove',function(e){
+    if(!kbDrag || e.pointerId!==kbDrag.pid) return;
+    kbDrag.x=e.clientX; kbDrag.y=e.clientY;
+    var moved=Math.abs(e.clientX-kbDrag.x0)+Math.abs(e.clientY-kbDrag.y0);
+    if(!kbDrag.on){
+      if(kbDrag.touch){ if(moved>10){ clearTimeout(kbDrag.timer); kbDrag=null; } return; } // đang cuộn
+      if(moved>6) kbStart(); else return;
+    }
+    kbMove();
+  });
+  window.addEventListener('touchmove',function(e){ if(kbDrag && kbDrag.on) e.preventDefault(); },{passive:false});
+  window.addEventListener('pointerup',function(e){ if(kbDrag && e.pointerId===kbDrag.pid) kbEnd(false); });
+  window.addEventListener('pointercancel',function(e){ if(kbDrag && e.pointerId===kbDrag.pid) kbEnd(true); });
+  root.addEventListener('click',function(e){ if(kbDrag && kbDrag.justDropped){ e.stopPropagation(); e.preventDefault(); } },true);
+}
+function kbStart(){
+  var d=kbDrag, r=d.card.getBoundingClientRect();
+  d.on=true; kb.dragging=true; d.dx=d.x0-r.left; d.dy=d.y0-r.top;
+  d.ghost=d.card.cloneNode(true); d.ghost.classList.add('kb-ghost'); d.ghost.style.width=r.width+'px';
+  document.body.appendChild(d.ghost); d.card.classList.add('kb-placeholder');
+  document.body.classList.add('kb-dragging');
+  if(navigator.vibrate) try{ navigator.vibrate(15); }catch(e){}
+  kbMove();
+  (function loop(){ if(!kbDrag || !kbDrag.on) return; kbAutoScroll(); requestAnimationFrame(loop); })();
+}
+function kbMove(){
+  var d=kbDrag; d.ghost.style.transform='translate('+(d.x-d.dx)+'px,'+(d.y-d.dy)+'px) rotate(2deg)';
+  var el=document.elementFromPoint(d.x,d.y); if(!el) return;
+  var col=el.closest('.kb-col'); if(!col) return;
+  var list=col.querySelector('.kb-cards'), before=null;
+  var items=list.querySelectorAll('.kb-card:not(.kb-placeholder)');
+  for(var i=0;i<items.length;i++){ var r=items[i].getBoundingClientRect(); if(d.y < r.top+r.height/2){ before=items[i]; break; } }
+  if(before){ if(d.card.nextSibling!==before) list.insertBefore(d.card,before); }
+  else if(list.lastElementChild!==d.card) list.appendChild(d.card);
+}
+function kbAutoScroll(){
+  var d=kbDrag, board=$('#kbBoard'); if(!board) return;
+  var r=board.getBoundingClientRect(), edge=50, sp=12;
+  if(d.x<r.left+edge) board.scrollLeft-=sp; else if(d.x>r.right-edge) board.scrollLeft+=sp;
+  var el=document.elementFromPoint(d.x,d.y), list=el&&el.closest('.kb-col')&&el.closest('.kb-col').querySelector('.kb-cards');
+  if(list){ var lr=list.getBoundingClientRect(); if(d.y<lr.top+edge) list.scrollTop-=sp; else if(d.y>lr.bottom-edge) list.scrollTop+=sp; }
+  kbMove();
+}
+function kbEnd(cancel){
+  var d=kbDrag; clearTimeout(d.timer);
+  if(!d.on){ kbDrag=null; return; }
+  d.on=false; d.ghost.remove(); d.card.classList.remove('kb-placeholder'); document.body.classList.remove('kb-dragging');
+  kb.dragging=false;
+  if(!cancel){
+    var k=kbCard(d.id), list=d.card.parentNode, colId=list.dataset.col;
+    var prev=d.card.previousElementSibling, next=d.card.nextElementSibling;
+    var pp=prev&&kbCard(prev.dataset.card), np=next&&kbCard(next.dataset.card);
+    var pos = pp&&np ? (pp.position+np.position)/2 : pp ? pp.position+1 : np ? np.position-1 : 1;
+    if(k && (k.columnId!==colId || k.position!==pos)){ k.columnId=colId; k.position=pos; kbTouchCard(k); }
+  }
+  d.justDropped=true; setTimeout(function(){ if(kbDrag===d) kbDrag=null; },0);
+  renderKanban();
+}
+function kbBindUi(){
+  var root=$('#kanbanCol');
+  root.addEventListener('click',function(e){
+    var a=e.target.closest('[data-kb]');
+    if(a){
+      var k=a.dataset.kb;
+      if(k==='newBoard') kbPrompt('Bảng mới','Tên bảng','', 'Tạo bảng').then(function(v){ if(v){ kbNewBoard(v); render(); } });
+      else if(k==='share') kbShare();
+      else if(k==='addCol') kbEditColumn(null);
+      else if(k==='editBoard') kbEditBoard();
+      return;
+    }
+    var c=e.target.closest('[data-kbcol]'); if(c){ kbEditColumn(c.dataset.kbcol); return; }
+    var add=e.target.closest('[data-kbadd]'); if(add){ kbQuickAdd(add.dataset.kbadd); return; }
+    var card=e.target.closest('.kb-card'); if(card) kbOpenCard(card.dataset.card);
+  });
+  root.addEventListener('keydown',function(e){ if(e.key==='Enter' && e.target.classList.contains('kb-card')) kbOpenCard(e.target.dataset.card); });
+  root.addEventListener('change',function(e){ if(e.target.id==='kbBoardSel'){ kb.activeBoardId=e.target.value; kbSave(); renderKanban(); } });
+  kbSetupDrag();
+}
+function kbOpenCount(){
+  var me=kbMyEmail(), n=0;
+  kb.cards.forEach(function(c){ if(c.deleted) return; var b=null; for(var i=0;i<kb.boards.length;i++) if(kb.boards[i].id===c.boardId) b=kb.boards[i];
+    if(!b||b.deleted) return; var last=b.columns[b.columns.length-1]; if(last && c.columnId===last.id) return; if(!me || c.assignee===me || !c.assignee) n++; });
+  return n;
+}
+
+/* --- đồng bộ Kanban --- */
+function kbBoardHash(b){ return hash(JSON.stringify([b.title,b.visibility,b.sharedWith||[],b.columns,!!b.deleted,b.ownerName||''])); }
+function kbCardHash(c){ return hash(JSON.stringify([c.boardId,c.columnId,c.position,c.title,c.description||'',c.color||null,c.assignee||null,c.due||null,!!c.deleted])); }
+function kbBoardFromRow(r){ return {id:r.id, owner:r.owner, ownerName:r.owner_name||'', title:r.title, visibility:r.visibility, sharedWith:r.shared_with||[], columns:r.columns||[], deleted:!!r.deleted, createdAt:r.created_at, updatedAt:r.updated_at}; }
+function kbCardFromRow(r){ return {id:r.id, boardId:r.board_id, columnId:r.column_id, position:r.position, title:r.title, description:r.description||'', color:r.color||null, assignee:r.assignee_email||null, due:r.due_date||null, deleted:!!r.deleted, createdAt:r.created_at, updatedAt:r.updated_at}; }
+function kbPending(){
+  if(!cloud.meta || !cloud.meta.kb) return kb.boards.length+kb.cards.length;
+  var m=cloud.meta.kb, n=0;
+  kb.boards.forEach(function(b){ if(kbIsMine(b) && m.b[b.id]!==kbBoardHash(b)) n++; });
+  kb.cards.forEach(function(c){ if(m.c[c.id]!==kbCardHash(c)) n++; });
+  return n;
+}
+function kbMerge(list, row, base, hashFn, apply){ // trả về true nếu bản máy thay đổi
+  var at=-1; for(var i=0;i<list.length;i++) if(list[i].id===row.id){ at=i; break; }
+  var local=at>=0?list[at]:null, rh=hashFn(row);
+  if(!local){ list.push(row); return rh; }
+  var lh=hashFn(local);
+  if(lh===rh) return rh;
+  if(lh===base || new Date(row.updatedAt)>new Date(local.updatedAt||0)){ list[at]=row; return rh; }
+  return rh; // bản máy mới hơn: giữ lại, sẽ được đẩy lên
+}
+function kbSync(){
+  var m=cloud.meta, uidMe=m.userId, changed=false;
+  if(!m.kb || m.kb.uid!==uidMe) m.kb={uid:uidMe, lastPull:null, b:{}, c:{}};
+  var K=m.kb;
+  return sbFetch('/rest/v1/supernotes_members?select=email,display_name&order=display_name').then(function(r){
+    kb.members=r||[]; kvSet('kbMembers',kb.members).catch(function(){});
+    return sbFetch('/rest/v1/supernotes_boards?select=*');
+  }).then(function(rows){
+    var seen={}, fresh=[];
+    (rows||[]).forEach(function(r){
+      var row=kbBoardFromRow(r); seen[r.id]=1;
+      var known=kb.boards.some(function(b){ return b.id===r.id; });
+      if(r.deleted && !known){ delete K.b[r.id]; return; }
+      if(!known || K.b[r.id]===undefined) fresh.push(r.id);
+      var before=JSON.stringify(kb.boards.filter(function(b){ return b.id===r.id; }));
+      K.b[r.id]=kbMerge(kb.boards,row,K.b[r.id],kbBoardHash);
+      if(before!==JSON.stringify(kb.boards.filter(function(b){ return b.id===r.id; }))) changed=true;
+    });
+    // bảng đã từng đồng bộ nhưng không còn thấy (bị thu hồi chia sẻ) → bỏ khỏi máy
+    kb.boards=kb.boards.filter(function(b){
+      if(seen[b.id] || K.b[b.id]===undefined) return true;
+      delete K.b[b.id]; changed=true; return false;
+    });
+    var since=K.lastPull?new Date(new Date(K.lastPull).getTime()-5000).toISOString():null;
+    var q1=sbFetch('/rest/v1/supernotes_cards?select=*&order=server_updated_at.asc&limit=5000'+(since?'&server_updated_at=gt.'+encodeURIComponent(since):''));
+    var q2=fresh.length&&since ? sbFetch('/rest/v1/supernotes_cards?select=*&board_id=in.('+fresh.map(encodeURIComponent).join(',')+')') : Promise.resolve([]);
+    return Promise.all([q1,q2]);
+  }).then(function(res){
+    var rows=(res[0]||[]).concat(res[1]||[]);
+    rows.forEach(function(r){
+      if(!K.lastPull || r.server_updated_at>K.lastPull) K.lastPull=r.server_updated_at;
+      var row=kbCardFromRow(r), before=JSON.stringify(kbCard(r.id));
+      K.c[r.id]=kbMerge(kb.cards,row,K.c[r.id],kbCardHash);
+      if(before!==JSON.stringify(kbCard(r.id))) changed=true;
+    });
+    var ids={}; kb.boards.forEach(function(b){ ids[b.id]=1; });
+    kb.cards=kb.cards.filter(function(c){ if(ids[c.boardId]) return true; delete K.c[c.id]; changed=true; return false; });
+    // đẩy bảng của mình rồi đến thẻ
+    var bRows=[], bH={};
+    kb.boards.forEach(function(b){
+      if(!kbIsMine(b)) return;
+      if(!b.owner){ b.owner=uidMe; changed=true; }
+      var h=kbBoardHash(b); if(K.b[b.id]===h) return;
+      bRows.push({id:b.id, owner:uidMe, owner_name:b.ownerName||state.data.profile.name||'', title:b.title, visibility:b.visibility, shared_with:b.sharedWith||[],
+        columns:b.columns, deleted:!!b.deleted, created_at:b.createdAt||nowIso(), updated_at:b.updatedAt||nowIso()}); bH[b.id]=h;
+    });
+    return (bRows.length ? sbFetch('/rest/v1/supernotes_boards?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:bRows})
+      .then(function(){ bRows.forEach(function(r){ K.b[r.id]=bH[r.id]; }); }) : Promise.resolve());
+  }).then(function(){
+    var cRows=[], cH={};
+    kb.cards.forEach(function(c){
+      var h=kbCardHash(c); if(K.c[c.id]===h) return;
+      cRows.push({id:c.id, board_id:c.boardId, column_id:c.columnId, position:c.position, title:c.title, description:c.description||'', color:c.color||null,
+        assignee_email:c.assignee||null, due_date:c.due||null, deleted:!!c.deleted, created_at:c.createdAt||nowIso(), updated_at:c.updatedAt||nowIso()}); cH[c.id]=h;
+    });
+    var chunks=[]; for(var i=0;i<cRows.length;i+=200) chunks.push(cRows.slice(i,i+200));
+    return chunks.reduce(function(p,ch){ return p.then(function(){
+      return sbFetch('/rest/v1/supernotes_cards?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:ch})
+        .then(function(){ ch.forEach(function(r){ K.c[r.id]=cH[r.id]; }); });
+    }); }, Promise.resolve());
+  }).then(function(){
+    // dọn bia mộ đã đồng bộ
+    var before=kb.boards.length+kb.cards.length;
+    kb.boards=kb.boards.filter(function(b){ return !(b.deleted && K.b[b.id]===kbBoardHash(b)); });
+    kb.cards=kb.cards.filter(function(c){ return !(c.deleted && K.c[c.id]===kbCardHash(c)); });
+    if(changed || before!==kb.boards.length+kb.cards.length){ kbSave(); renderKanban(); renderSidebar(); }
+  });
+}
+function kbInit(){
+  return Promise.all([kvGet('kanban'), kvGet('kbMembers')]).catch(function(){ return [null,null]; }).then(function(r){
+    var d=r[0]||{}; kb.boards=Array.isArray(d.boards)?d.boards:[]; kb.cards=Array.isArray(d.cards)?d.cards:[]; kb.activeBoardId=d.activeBoardId||null;
+    kb.members=Array.isArray(r[1])?r[1]:[];
+    kbBindUi();
+  });
+}
+function kbImport(data){ // gộp Kanban từ tệp sao lưu: chỉ thêm cái chưa có, không ghi đè
+  var k=data && data.kanban; if(!k) return 0;
+  var n=0, has={};
+  kb.boards.forEach(function(b){ has[b.id]=1; }); kb.cards.forEach(function(c){ has[c.id]=1; });
+  (k.boards||[]).forEach(function(b){ if(b && b.id && !has[b.id] && !b.deleted){ kb.boards.push(b); n++; } });
+  (k.cards||[]).forEach(function(c){ if(c && c.id && !has[c.id] && !c.deleted){ kb.cards.push(c); n++; } });
+  if(n) kbChanged();
+  return n;
+}
+
+/* ======================================================================
    Khởi động
    ====================================================================== */
 function init(){
@@ -1928,11 +2415,11 @@ function init(){
     if(dirHandle && dirHandle.queryPermission){
       dirHandle.queryPermission({mode:'readwrite'}).then(function(p){ if(p!=='granted'){ flags.folderNeedsPermission=true; renderBanners(); renderStatus(); } });
     }
-    cloudInit();
+    kbInit().then(function(){ render(); cloudInit(); });
     setTimeout(backupTick, 1500);
     setInterval(backupTick, 60000);
     setInterval(function(){ renderStatus(); if(backupModalOpen && !$('.modal :focus')) refreshBackupModal(); }, 30000);
-    window.__sn = {cloud:cloud, cloudSync:cloudSync, state:state, settings:settings, snaps:function(){ return snapIndex; }, backupTick:backupTick}; // hỗ trợ kiểm thử
+    window.__sn = {kb:kb, cloud:cloud, cloudSync:cloudSync, state:state, settings:settings, snaps:function(){ return snapIndex; }, backupTick:backupTick}; // hỗ trợ kiểm thử
   });
 }
 init();

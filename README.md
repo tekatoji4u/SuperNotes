@@ -8,3 +8,7 @@
 - `sw.js` giữ bản app trong máy để mở được khi mất mạng; `manifest.json` + `apple-touch-icon.png` cho "Thêm vào MH chính" trên iPhone.
 
 Triển khai: trang tĩnh, không cần build (Vercel tự phục vụ các tệp ở thư mục gốc).
+
+## Kiểm thử
+
+`node tests/sync.test.js` và `node tests/kanban.test.js` (cần Playwright). Hai bài chạy app trong Chromium với một Supabase giả lập (`tests/mock.js`), không chạm vào dữ liệu thật.

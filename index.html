@@ -1710,6 +1710,7 @@ function cloudSignUp(email,pw){
   });
 }
 function cloudSignOut(){
+  if(pushState.on) pushDisable();
   var p = cloud.meta.session ? sbFetch('/auth/v1/logout',{method:'POST'}).catch(function(){}) : Promise.resolve();
   return p.then(function(){ cloud.meta.session=null; cloud.status='off'; cloud.member=null; cloud.remote=[]; kvSet('cloudShared',[]); return cloudSaveMeta(); })
     .then(function(){ render(); renderCloud(); });
@@ -1889,7 +1890,7 @@ function openCloudModal(){
       : st==='offline' ? '<p>Đang ngoại tuyến. Thay đổi được giữ trong máy và tự đẩy lên khi có mạng.</p>' : '';
     html='<h2>Super Notes Online</h2><p>Đã đăng nhập: <b>'+escapeHtml(s.email||'')+'</b></p>'+line+
       '<p>Đồng bộ gần nhất: <b>'+(cloud.lastSyncAt?fmtDate(cloud.lastSyncAt):'chưa có')+'</b> · Đang chờ đẩy lên: <b>'+n+'</b></p>'+
-      '<p>Nên thỉnh thoảng bấm “Tải bản sao lưu (.json)”. Máy không có mạng dùng “Nhập từ tệp” để nhận dữ liệu này.</p>'+
+      '<p>Nên thỉnh thoảng bấm “Tải bản sao lưu (.json)”. Máy không có mạng dùng “Nhập từ tệp” để nhận dữ liệu này.</p>'+pushSectionHtml()+
       '<div class="modal-actions"><button class="ghost-btn" id="cOut">Đăng xuất</button><button class="ghost-btn" id="cClose">Đóng</button><button class="primary-btn" id="cNow">Đồng bộ ngay</button></div>';
   }
   openModal(html); cloudModalOpen=true;
@@ -1917,6 +1918,7 @@ function openCloudModal(){
     $('#cPw').onkeydown=function(e){ if(e.key==='Enter') go(false); };
     $('#cEmail').focus();
   } else {
+    pushBind();
     $('#cNow').onclick=function(){ cloud.member=null; cloudSync(true); };
     $('#cOut').onclick=function(){ close(); cloudSignOut().then(function(){ toast('Đã đăng xuất. Ghi chú vẫn còn trong trình duyệt này.'); }); };
   }
@@ -2391,6 +2393,72 @@ function kbImport(data){ // gộp Kanban từ tệp sao lưu: chỉ thêm cái c
 }
 
 /* ======================================================================
+   Thông báo đẩy (Web Push): bật/tắt trên từng máy
+   ====================================================================== */
+var VAPID_PUBLIC='BLfsqsFMiCvkbbjenVEcUDrUM9Ym8ksYQZRRNpkGSb7uoYEh87DeJcVEOgWpWlk77jNWkeIFv1sgFkp3UIfGMD4';
+var pushState={supported:false, on:false, busy:false, msg:''};
+function isIOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1); }
+function isStandalone(){ return window.navigator.standalone===true || window.matchMedia('(display-mode: standalone)').matches; }
+function pushSupported(){ return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && location.protocol==='https:'; }
+function b64uToBytes(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; var r=atob(s), a=new Uint8Array(r.length); for(var i=0;i<r.length;i++) a[i]=r.charCodeAt(i); return a; }
+function pushRefresh(){
+  pushState.supported=pushSupported();
+  if(!pushState.supported) return Promise.resolve();
+  return navigator.serviceWorker.getRegistration().then(function(reg){ return reg && reg.pushManager.getSubscription(); })
+    .then(function(sub){ pushState.on=!!sub && Notification.permission==='granted'; }).catch(function(){});
+}
+function pushEnable(){
+  if(!cloud.meta || !cloud.meta.session){ toast('Đăng nhập Online trước khi bật thông báo.'); return Promise.resolve(); }
+  pushState.busy=true; pushState.msg='';
+  return Notification.requestPermission().then(function(perm){
+    if(perm!=='granted') throw new Error('denied');
+    return navigator.serviceWorker.ready;
+  }).then(function(reg){
+    return reg.pushManager.getSubscription().then(function(old){
+      return old || reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64uToBytes(VAPID_PUBLIC)});
+    });
+  }).then(function(sub){
+    var j=sub.toJSON();
+    return ensureToken().then(function(){
+      return sbFetch('/rest/v1/supernotes_push_subs?on_conflict=endpoint',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},
+        body:{endpoint:j.endpoint, owner:cloud.meta.userId, email:(cloud.meta.session.email||'').toLowerCase(), p256dh:j.keys.p256dh, auth:j.keys.auth, ua:navigator.userAgent.slice(0,200)}});
+    });
+  }).then(function(){ pushState.on=true; toast('Đã bật thông báo trên máy này.'); })
+  .catch(function(e){
+    pushState.msg = e.message==='denied' ? 'Bạn đã chặn thông báo. Vào Cài đặt của trình duyệt (iPhone: Cài đặt > Thông báo > Super Notes) để cho phép lại.'
+      : 'Không bật được thông báo: '+e.message;
+  }).then(function(){ pushState.busy=false; if(cloudModalOpen) openCloudModal(); });
+}
+function pushDisable(){
+  pushState.busy=true;
+  return navigator.serviceWorker.getRegistration().then(function(reg){ return reg && reg.pushManager.getSubscription(); }).then(function(sub){
+    if(!sub) return;
+    var ep=sub.endpoint;
+    return sub.unsubscribe().then(function(){
+      if(cloud.meta && cloud.meta.session) return ensureToken().then(function(){ return sbFetch('/rest/v1/supernotes_push_subs?endpoint=eq.'+encodeURIComponent(ep),{method:'DELETE'}); });
+    });
+  }).catch(function(){}).then(function(){ pushState.on=false; pushState.busy=false; toast('Đã tắt thông báo trên máy này.'); if(cloudModalOpen) openCloudModal(); });
+}
+function pushSectionHtml(){
+  var h='<h3>Thông báo</h3>';
+  if(!pushSupported()){
+    if(isIOS() && !isStandalone()) return h+'<p>Trên iPhone: bấm nút <b>Chia sẻ</b> → <b>Thêm vào MH chính</b>, mở Super Notes từ icon ngoài màn hình chính rồi quay lại đây để bật thông báo (cần iOS 16.4 trở lên).</p>';
+    return h+'<p>Trình duyệt này chưa hỗ trợ thông báo đẩy.</p>';
+  }
+  h+='<p>Báo khi bạn được giao việc, thẻ của bạn bị chuyển cột hoặc sửa, có bảng/ghi chú mới chia sẻ cho bạn, và nhắc việc đến hạn lúc 8 giờ sáng.</p>';
+  if(pushState.msg) h+='<p class="cloud-err">'+escapeHtml(pushState.msg)+'</p>';
+  h+='<div class="modal-actions" style="justify-content:flex-start;margin-top:8px">'+(pushState.on
+    ? '<span class="ok-text">Đang bật trên máy này</span><button class="ghost-btn" id="pushOff"'+(pushState.busy?' disabled':'')+'>Tắt thông báo</button>'
+    : '<button class="primary-btn" id="pushOn"'+(pushState.busy?' disabled':'')+'>'+(pushState.busy?'Đang bật…':'Bật thông báo trên máy này')+'</button>')+'</div>';
+  return h;
+}
+function pushBind(){
+  var on=$('#pushOn'), off=$('#pushOff');
+  if(on) on.onclick=function(){ pushEnable(); openCloudModal(); };
+  if(off) off.onclick=function(){ pushDisable(); };
+}
+
+/* ======================================================================
    Khởi động
    ====================================================================== */
 function init(){
@@ -2415,7 +2483,8 @@ function init(){
     if(dirHandle && dirHandle.queryPermission){
       dirHandle.queryPermission({mode:'readwrite'}).then(function(p){ if(p!=='granted'){ flags.folderNeedsPermission=true; renderBanners(); renderStatus(); } });
     }
-    kbInit().then(function(){ render(); cloudInit(); });
+    var qv=(location.search.match(/[?&]view=(kanban|shared)/)||[])[1]; if(qv){ state.view=qv; try{ history.replaceState(null,'',location.pathname); }catch(e){} }
+    kbInit().then(function(){ render(); cloudInit(); pushRefresh(); });
     setTimeout(backupTick, 1500);
     setInterval(backupTick, 60000);
     setInterval(function(){ renderStatus(); if(backupModalOpen && !$('.modal :focus')) refreshBackupModal(); }, 30000);
